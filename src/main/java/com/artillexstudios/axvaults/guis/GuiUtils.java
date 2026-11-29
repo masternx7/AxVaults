@@ -1,8 +1,6 @@
 package com.artillexstudios.axvaults.guis;
 
 import com.artillexstudios.axapi.config.Config;
-import com.artillexstudios.axapi.items.WrappedItemStack;
-import com.artillexstudios.axapi.items.components.DataComponents;
 import com.artillexstudios.axapi.libs.boostedyaml.block.implementation.Section;
 import com.artillexstudios.axapi.utils.ItemBuilder;
 import com.artillexstudios.axapi.utils.logging.LogUtils;
@@ -10,7 +8,6 @@ import dev.triumphteam.gui.components.GuiAction;
 import dev.triumphteam.gui.guis.GuiItem;
 import dev.triumphteam.gui.guis.PaginatedGui;
 import org.bukkit.event.inventory.InventoryClickEvent;
-import org.bukkit.inventory.ItemStack;
 import org.jetbrains.annotations.NotNull;
 
 public final class GuiUtils {
@@ -34,28 +31,5 @@ public final class GuiUtils {
         final GuiItem guiItem = new GuiItem(ItemBuilder.create(section).get());
         guiItem.setAction(action);
         gui.setItem(slot, guiItem);
-    }
-
-    public static void clearItemModel(@NotNull ItemStack item) {
-        try {
-            final WrappedItemStack wrapped = WrappedItemStack.wrap(item);
-            if (wrapped == null) return;
-
-            try {
-                wrapped.set(DataComponents.ITEM_MODEL, null);
-            } catch (Exception ignored) {
-                // item-model is not supported on this server version
-            }
-
-            try {
-                wrapped.set(DataComponents.CUSTOM_MODEL_DATA, null);
-            } catch (Exception ignored) {
-                // custom-model-data is not supported on this server version
-            }
-
-            wrapped.finishEdit();
-        } catch (Exception ignored) {
-            // the server version does not support wrapped item stacks
-        }
     }
 }

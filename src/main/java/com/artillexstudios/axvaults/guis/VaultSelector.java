@@ -12,6 +12,7 @@ import com.artillexstudios.axvaults.vaults.VaultPlayer;
 import dev.triumphteam.gui.guis.Gui;
 import dev.triumphteam.gui.guis.GuiItem;
 import dev.triumphteam.gui.guis.PaginatedGui;
+import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemFlag;
 import org.bukkit.inventory.ItemStack;
@@ -106,7 +107,15 @@ public class VaultSelector {
                 replacements.put("%used%", "" + vault.getSlotsFilled());
                 replacements.put("%max%", "" + vault.getStorage().getSize());
 
-                final ItemBuilder builder = ItemBuilder.create(MenuManager.getMain().getSection("item-owned"));
+                final Material selectedIcon = vault.getRealIcon();
+                final Material defaultIcon = Vault.getDefaultIcon();
+                final boolean customIcon = selectedIcon != null && selectedIcon != defaultIcon;
+
+                // if the player selected an icon, build the item from that material
+                // so item-model / custom-model-data from the config can't hide it
+                final ItemBuilder builder = customIcon
+                        ? ItemBuilder.create(selectedIcon).glow(MenuManager.getMain().getBoolean("item-owned.glow", false))
+                        : ItemBuilder.create(MenuManager.getMain().getSection("item-owned"));
                 builder.setLore(MenuManager.getMain().getStringList("item-owned.lore"), replacements);
                 builder.setName(MenuManager.getMain().getString("item-owned.name"), replacements);
 
@@ -117,10 +126,9 @@ public class VaultSelector {
                     it.setItemMeta(meta);
                 }
 
-                it.setType(vault.getIcon());
-                if (vault.getRealIcon() != null) {
-                    // don't let item-model / custom-model-data from the config hide the selected icon
-                    GuiUtils.clearItemModel(it);
+                if (!customIcon) {
+                    // make sure the configured default material is valid
+                    it.setType(defaultIcon);
                 }
 
                 switch (CONFIG.getInt("selector-item-amount-mode", 1)) {

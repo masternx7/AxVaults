@@ -93,9 +93,12 @@ public class Vault implements InventoryHolder {
 
     public Material getIcon() {
         if (isValidIcon(icon)) return icon;
+        return getDefaultIcon();
+    }
 
-        final Material fallback = Material.matchMaterial(MenuManager.getMain().getString("item-owned.material", "BARREL"));
-        return isValidIcon(fallback) ? fallback : Material.BARREL;
+    public static Material getDefaultIcon() {
+        final Material material = Material.matchMaterial(MenuManager.getMain().getString("item-owned.material", "BARREL"));
+        return isValidIcon(material) ? material : Material.BARREL;
     }
 
     @Nullable
