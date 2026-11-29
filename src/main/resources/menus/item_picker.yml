@@ -1,0 +1,33 @@
+# DOCUMENTATION: https://docs.artillex-studios.com/axvaults.html
+# ITEM BUILDER: https://docs.artillex-studios.com/item-builder.html
+
+# title of the vault icon picker menu
+title: "&0Item Picker"
+
+# how many rows should the item picker menu have? (2-6)
+# the last row is reserved for the buttons below
+rows: 6
+
+# buttons at the bottom of the menu
+# slot: the slot in the inventory (0 - rows * 9 - 1)
+# set enabled to false to hide a button
+# keep the slots in the last row, otherwise they may overlap with the items
+buttons:
+  previous-page:
+    enabled: true
+    slot: 47
+    material: ARROW
+    name: "&#FF6600&lPrevious Page"
+  next-page:
+    enabled: true
+    slot: 51
+    material: ARROW
+    name: "&#FFCC00&lNext Page"
+  back:
+    enabled: true
+    slot: 49
+    material: BARRIER
+    name: "&#FF3333&lBack"
+
+# do not change this
+version: 1

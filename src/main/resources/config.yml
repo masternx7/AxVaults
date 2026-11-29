@@ -1,22 +1,13 @@
 # DOCUMENTATION: https://docs.artillex-studios.com/axvaults.html
 
+# menu titles, rows and button slots are in the menus/ directory
+
 prefix: "<gradient:#55ff00:#AAFF00><b>AxVaults</b></gradient> &7» "
 
 # this setting is not reloadable, you have to restart the server
 # how often should the plugin save vaults from ram to the database?
 # this is in minutes
 auto-save-minutes: 5
-
-# how many rows should the /axvault selector menu have?
-vault-selector-rows: 6
-
-# how many rows should the vault icon picker have?
-item-picker-rows: 6
-
-# how many rows should vaults have?
-# you can override this with the axvaults.rows.# permission
-# you should keep this on 6 and only /change it with permissions
-vault-storage-rows: 6
 
 database:
   # h2, sqlite
@@ -119,4 +110,4 @@ update-notifier:
 debug: false
 
 # do not change this
-version: 11
+version: 12

@@ -1,6 +1,8 @@
 # DOCUMENTATION: https://docs.artillex-studios.com/axvaults.html
 # ITEM BUILDER: https://docs.artillex-studios.com/item-builder.html
 
+# menu settings are now in the menus/ directory (main.yml, item_picker.yml, vault.yml)
+
 help:
   - "<gradient:#55ff00:#AAFF00><b>AxVaults</b></gradient> <#88FF88>Help"
   - " <#88FF88>➤ <white>/axvaults <#DDDDDD>| <#AAFFAA>Open vault selector"
@@ -15,48 +17,6 @@ help:
   - " <#88FF88>➤ <white>/axvaultsadmin save <#DDDDDD>| <#AAFFAA>Manually save all loaded vaults"
   - " <#88FF88>➤ <white>/axvaultsadmin debug <#DDDDDD>| <#AAFFAA>Print useful information to console"
   - " "
-
-guis:
-  selector:
-    title: "&0My Vaults"
-    item-owned:
-      # players can change the material if they have permission, this is the default value
-      material: BARREL
-      name: "&#55ff00&lVault #%num%"
-      glow: false
-      lore:
-        - " "
-        - " &7- &fSlots: &#aaffaa%used%&7/&#55ff00%max%"
-        - " "
-        - "&#55ff00&l(!) &#55ff00Click - Open Vault"
-        - "&#55ff00&l(!) &#55ff00Shift + Click - Change Item"
-    item-locked:
-      material: RED_STAINED_GLASS_PANE
-      name: "&#FF0000&lVault #%num%"
-      glow: false
-      lore:
-        - " "
-        - " &7- &fYou have &#FF0000not unlocked &fthis vault yet!"
-        - " "
-        - "&#FF0000&l(!) &#FF0000Locked Vault"
-  item-picker:
-    title: "&0Item Picker"
-  vault:
-    title: "&0Vault #%num%"
-
-gui-items:
-  close:
-    material: BARRIER
-    name: "&#FF3333&lClose"
-  back:
-    material: BARRIER
-    name: "&#FF3333&lBack"
-  previous-page:
-    material: ARROW
-    name: "&#FF6600&lPrevious Page"
-  next-page:
-    material: ARROW
-    name: "&#FFCC00&lNext Page"
 
 # you can disable any messages by setting it to ""
 vault:
@@ -122,4 +82,4 @@ commands:
 update-notifier: "&#BBFF88There is a new version of AxVaults available! &#DDDDDD(&#FFFFFFcurrent: &#FF0000%current% &#DDDDDD| &#FFFFFFlatest: &#00FF00%latest%&#DDDDDD)"
 
 # do not change this
-version: 10
+version: 11

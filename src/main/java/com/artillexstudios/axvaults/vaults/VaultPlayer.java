@@ -1,6 +1,7 @@
 package com.artillexstudios.axvaults.vaults;
 
 import com.artillexstudios.axvaults.AxVaults;
+import com.artillexstudios.axvaults.guis.MenuManager;
 import com.artillexstudios.axvaults.utils.PermissionUtils;
 import com.artillexstudios.axvaults.utils.ThreadUtils;
 import com.artillexstudios.axvaults.utils.VaultUtils;
@@ -17,8 +18,6 @@ import java.util.List;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ConcurrentHashMap;
-
-import static com.artillexstudios.axvaults.AxVaults.CONFIG;
 
 public class VaultPlayer {
     private final UUID uuid;
@@ -80,7 +79,7 @@ public class VaultPlayer {
 
     public int getRows() {
         final Player player = Bukkit.getPlayer(uuid);
-        int def = CONFIG.getInt("vault-storage-rows", 6);
+        int def = Math.max(1, Math.min(6, MenuManager.getVault().getInt("rows", 6)));
         if (player == null) return def;
         for (int i = 6; i >= 1; i--) {
             if (player.hasPermission("axvaults.rows." + i)) return i;

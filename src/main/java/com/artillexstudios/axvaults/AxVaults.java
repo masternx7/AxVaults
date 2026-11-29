@@ -20,6 +20,7 @@ import com.artillexstudios.axvaults.database.impl.H2;
 import com.artillexstudios.axvaults.database.impl.MySQL;
 import com.artillexstudios.axvaults.database.impl.SQLite;
 import com.artillexstudios.axvaults.database.messaging.SQLMessaging;
+import com.artillexstudios.axvaults.guis.MenuManager;
 import com.artillexstudios.axvaults.hooks.HookManager;
 import com.artillexstudios.axvaults.libraries.Libraries;
 import com.artillexstudios.axvaults.listeners.BlacklistListener;
@@ -79,10 +80,17 @@ public final class AxVaults extends AxPlugin {
     public void enable() {
         new Metrics(this, 20541);
 
-        CONFIG = new Config(new File(getDataFolder(), "config.yml"), getResource("config.yml"), GeneralSettings.builder().setUseDefaults(false).build(), LoaderSettings.builder().setAutoUpdate(true).build(), DumperSettings.DEFAULT, UpdaterSettings.builder().setKeepAll(true).setVersioning(new BasicVersioning("version")).build());
-        MESSAGES = new Config(new File(getDataFolder(), "messages.yml"), getResource("messages.yml"), GeneralSettings.builder().setUseDefaults(false).build(), LoaderSettings.builder().setAutoUpdate(true).build(), DumperSettings.DEFAULT, UpdaterSettings.builder().setKeepAll(true).setVersioning(new BasicVersioning("version")).build());
+        // read the old files before the automatic updater can remove the menu options
+        final File configFile = new File(getDataFolder(), "config.yml");
+        final File messagesFile = new File(getDataFolder(), "messages.yml");
+        final Config legacyConfig = configFile.exists() ? new Config(configFile) : null;
+        final Config legacyMessages = messagesFile.exists() ? new Config(messagesFile) : null;
+
+        CONFIG = new Config(configFile, getResource("config.yml"), GeneralSettings.builder().setUseDefaults(false).build(), LoaderSettings.builder().setAutoUpdate(true).build(), DumperSettings.DEFAULT, UpdaterSettings.builder().setKeepAll(true).setVersioning(new BasicVersioning("version")).build());
+        MESSAGES = new Config(messagesFile, getResource("messages.yml"), GeneralSettings.builder().setUseDefaults(false).build(), LoaderSettings.builder().setAutoUpdate(true).build(), DumperSettings.DEFAULT, UpdaterSettings.builder().setKeepAll(true).setVersioning(new BasicVersioning("version")).build());
 
         MESSAGEUTILS = new MessageUtils(MESSAGES.getBackingDocument(), "prefix", CONFIG.getBackingDocument());
+        MenuManager.load(legacyMessages, legacyConfig);
 
         threadedQueue = new ThreadedQueue<>("AxVaults-Datastore-thread");
 

@@ -22,7 +22,6 @@ import java.util.HashMap;
 import java.util.concurrent.CompletableFuture;
 
 import static com.artillexstudios.axvaults.AxVaults.CONFIG;
-import static com.artillexstudios.axvaults.AxVaults.MESSAGES;
 import static com.artillexstudios.axvaults.AxVaults.MESSAGEUTILS;
 
 public class VaultSelector {
@@ -40,10 +39,10 @@ public class VaultSelector {
     }
 
     public void open(int page) {
-        int rows = CONFIG.getInt("vault-selector-rows", 6);
-        int pageSize = rows * 9 - 9;
+        final int rows = GuiUtils.getRows(MenuManager.getMain());
+        final int pageSize = rows * 9 - 9;
 
-        String title = MESSAGES.getString("guis.selector.title");
+        String title = MenuManager.getMain().getString("title", "&0My Vaults");
         if (ClassUtils.INSTANCE.classExists("me.clip.placeholderapi.PlaceholderAPI")) {
             title = me.clip.placeholderapi.PlaceholderAPI.setPlaceholders(player, title);
         }
@@ -63,43 +62,28 @@ public class VaultSelector {
             });
         }
 
-        final Section prev;
-        if ((prev = MESSAGES.getSection("gui-items.previous-page")) != null) {
-            final GuiItem item1 = new GuiItem(ItemBuilder.create(prev).get());
-            item1.setAction(event -> {
-                if (getOrAddCooldown((Player) event.getWhoClicked())) return;
-                gui.previous();
-            });
-            gui.setItem(rows, 3, item1);
-        }
+        GuiUtils.addButton(gui, MenuManager.getMain(), "previous-page", rows, "main.yml", event -> {
+            if (getOrAddCooldown((Player) event.getWhoClicked())) return;
+            gui.previous();
+        });
 
-        final Section next;
-        if ((next = MESSAGES.getSection("gui-items.next-page")) != null) {
-            final GuiItem item2 = new GuiItem(ItemBuilder.create(next).get());
-            item2.setAction(event -> {
-                if (getOrAddCooldown((Player) event.getWhoClicked())) return;
-                gui.next();
+        GuiUtils.addButton(gui, MenuManager.getMain(), "next-page", rows, "main.yml", event -> {
+            if (getOrAddCooldown((Player) event.getWhoClicked())) return;
+            gui.next();
 
-                for (int i = 0; i < pageSize; i++) {
-                    getItemOfVault(player, (gui.getCurrentPageNum() * pageSize) + i + 1, gui).thenAccept(guiItem -> {
-                        if (guiItem == null) return;
-                        gui.addItem(guiItem);
-                        gui.update();
-                    });
-                }
-            });
-            gui.setItem(rows, 7, item2);
-        }
+            for (int i = 0; i < pageSize; i++) {
+                getItemOfVault(player, (gui.getCurrentPageNum() * pageSize) + i + 1, gui).thenAccept(guiItem -> {
+                    if (guiItem == null) return;
+                    gui.addItem(guiItem);
+                    gui.update();
+                });
+            }
+        });
 
-        final Section close;
-        if ((close = MESSAGES.getSection("gui-items.close")) != null) {
-            final GuiItem item3 = new GuiItem(ItemBuilder.create(close).get());
-            item3.setAction(event -> {
-                if (getOrAddCooldown((Player) event.getWhoClicked())) return;
-                event.getWhoClicked().closeInventory();
-            });
-            gui.setItem(rows, 5, item3);
-        }
+        GuiUtils.addButton(gui, MenuManager.getMain(), "close", rows, "main.yml", event -> {
+            if (getOrAddCooldown((Player) event.getWhoClicked())) return;
+            event.getWhoClicked().closeInventory();
+        });
 
         ThreadUtils.runSync(player, () -> {
             gui.open(player, page);
@@ -122,9 +106,9 @@ public class VaultSelector {
                 replacements.put("%used%", "" + vault.getSlotsFilled());
                 replacements.put("%max%", "" + vault.getStorage().getSize());
 
-                final ItemBuilder builder = ItemBuilder.create(MESSAGES.getSection("guis.selector.item-owned"));
-                builder.setLore(MESSAGES.getStringList("guis.selector.item-owned.lore"), replacements);
-                builder.setName(MESSAGES.getString("guis.selector.item-owned.name"), replacements);
+                final ItemBuilder builder = ItemBuilder.create(MenuManager.getMain().getSection("item-owned"));
+                builder.setLore(MenuManager.getMain().getStringList("item-owned.lore"), replacements);
+                builder.setName(MenuManager.getMain().getString("item-owned.name"), replacements);
 
                 final ItemStack it = builder.get();
                 if (it.hasItemMeta()) {
@@ -134,6 +118,11 @@ public class VaultSelector {
                 }
 
                 it.setType(vault.getIcon());
+                if (vault.getRealIcon() != null) {
+                    // don't let item-model / custom-model-data from the config hide the selected icon
+                    GuiUtils.clearItemModel(it);
+                }
+
                 switch (CONFIG.getInt("selector-item-amount-mode", 1)) {
                     case 1 -> it.setAmount(num % 64 == 0 ? 64 : num % 64);
                     case 3 -> it.setAmount(Math.max(1, vault.getSlotsFilled()));
@@ -161,9 +150,9 @@ public class VaultSelector {
                     return;
                 }
 
-                final ItemBuilder builder = ItemBuilder.create(MESSAGES.getSection("guis.selector.item-locked"));
-                builder.setLore(MESSAGES.getStringList("guis.selector.item-locked.lore"), replacements);
-                builder.setName(MESSAGES.getString("guis.selector.item-locked.name"), replacements);
+                final ItemBuilder builder = ItemBuilder.create(MenuManager.getMain().getSection("item-locked"));
+                builder.setLore(MenuManager.getMain().getStringList("item-locked.lore"), replacements);
+                builder.setName(MenuManager.getMain().getString("item-locked.name"), replacements);
 
                 final ItemStack it = builder.get();
                 if (CONFIG.getInt("selector-item-amount-mode", 1) == 1) {

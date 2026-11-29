@@ -1,0 +1,11 @@
+# DOCUMENTATION: https://docs.artillex-studios.com/axvaults.html
+
+# title of the vault inventory
+title: "&0Vault #%num%"
+
+# how many rows should vaults have by default? (1-6)
+# players with the axvaults.rows.<number> permission can have more rows
+rows: 6
+
+# do not change this
+version: 1

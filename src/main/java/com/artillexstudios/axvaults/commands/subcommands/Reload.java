@@ -1,6 +1,7 @@
 package com.artillexstudios.axvaults.commands.subcommands;
 
 import com.artillexstudios.axapi.utils.StringUtils;
+import com.artillexstudios.axvaults.guis.MenuManager;
 import com.artillexstudios.axvaults.listeners.PlayerInteractListener;
 import com.artillexstudios.axvaults.utils.DebugUtils;
 import com.artillexstudios.axvaults.utils.VaultUtils;
@@ -31,6 +32,12 @@ public enum Reload {
             return;
         }
         Bukkit.getConsoleSender().sendMessage(StringUtils.formatToString("&#55FF00╠ &#00FF00Reloaded &fmessages.yml&#00FF00!"));
+
+        if (!MenuManager.reload()) {
+            MESSAGEUTILS.sendLang(sender, "reload.failed", Collections.singletonMap("%file%", "menus"));
+            return;
+        }
+        Bukkit.getConsoleSender().sendMessage(StringUtils.formatToString("&#55FF00╠ &#00FF00Reloaded &fmenus&#00FF00!"));
 
         VaultUtils.reload();
         DebugUtils.reload();

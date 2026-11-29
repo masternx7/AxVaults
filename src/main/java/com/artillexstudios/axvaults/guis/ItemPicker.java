@@ -1,6 +1,5 @@
 package com.artillexstudios.axvaults.guis;
 
-import com.artillexstudios.axapi.libs.boostedyaml.block.implementation.Section;
 import com.artillexstudios.axapi.reflection.ClassUtils;
 import com.artillexstudios.axapi.utils.Cooldown;
 import com.artillexstudios.axapi.utils.ItemBuilder;
@@ -40,10 +39,10 @@ public class ItemPicker {
     }
 
     public void open(@NotNull Vault vault, int oldPage, int cPage) {
-        int rows = CONFIG.getInt("item-picker-rows", 6);
-        int pageSize = rows * 9 - 9;
+        final int rows = GuiUtils.getRows(MenuManager.getItemPicker());
+        final int pageSize = rows * 9 - 9;
 
-        String title = MESSAGES.getString("guis.item-picker.title");
+        String title = MenuManager.getItemPicker().getString("title", "&0Item Picker");
         if (ClassUtils.INSTANCE.classExists("me.clip.placeholderapi.PlaceholderAPI")) {
             title = me.clip.placeholderapi.PlaceholderAPI.setPlaceholders(player, title);
         }
@@ -56,6 +55,8 @@ public class ItemPicker {
                 .create();
 
         for (Material material : Material.values()) {
+            if (!Vault.isValidIcon(material)) continue;
+
             ItemStack it = null;
             try {
                 it = ItemBuilder.create(material).glow(Objects.equals(vault.getIcon(), material)).get();
@@ -82,35 +83,20 @@ public class ItemPicker {
             gui.addItem(guiItem);
         }
 
-        final Section prev;
-        if ((prev = MESSAGES.getSection("gui-items.previous-page")) != null) {
-            final GuiItem item1 = new GuiItem(ItemBuilder.create(prev).get());
-            item1.setAction(event -> {
-                if (getOrAddCooldown((Player) event.getWhoClicked())) return;
-                gui.previous();
-            });
-            gui.setItem(rows, 3, item1);
-        }
+        GuiUtils.addButton(gui, MenuManager.getItemPicker(), "previous-page", rows, "item_picker.yml", event -> {
+            if (getOrAddCooldown((Player) event.getWhoClicked())) return;
+            gui.previous();
+        });
 
-        final Section next;
-        if ((next = MESSAGES.getSection("gui-items.next-page")) != null) {
-            final GuiItem item2 = new GuiItem(ItemBuilder.create(next).get());
-            item2.setAction(event -> {
-                if (getOrAddCooldown((Player) event.getWhoClicked())) return;
-                gui.next();
-            });
-            gui.setItem(rows, 7, item2);
-        }
+        GuiUtils.addButton(gui, MenuManager.getItemPicker(), "next-page", rows, "item_picker.yml", event -> {
+            if (getOrAddCooldown((Player) event.getWhoClicked())) return;
+            gui.next();
+        });
 
-        final Section back;
-        if ((back = MESSAGES.getSection("gui-items.back")) != null) {
-            final GuiItem item3 = new GuiItem(ItemBuilder.create(back).get());
-            item3.setAction(event -> {
-                if (getOrAddCooldown((Player) event.getWhoClicked())) return;
-                new VaultSelector(player, vaultPlayer).open(oldPage);
-            });
-            gui.setItem(rows, 5, item3);
-        }
+        GuiUtils.addButton(gui, MenuManager.getItemPicker(), "back", rows, "item_picker.yml", event -> {
+            if (getOrAddCooldown((Player) event.getWhoClicked())) return;
+            new VaultSelector(player, vaultPlayer).open(oldPage);
+        });
 
         ThreadUtils.runSync(player, () -> {
             gui.open(player, cPage);

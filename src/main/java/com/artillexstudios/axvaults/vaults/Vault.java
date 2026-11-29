@@ -3,6 +3,7 @@ package com.artillexstudios.axvaults.vaults;
 import com.artillexstudios.axapi.utils.ContainerUtils;
 import com.artillexstudios.axapi.utils.StringUtils;
 import com.artillexstudios.axvaults.AxVaults;
+import com.artillexstudios.axvaults.guis.MenuManager;
 import com.artillexstudios.axvaults.hooks.HookManager;
 import com.artillexstudios.axvaults.utils.SoundUtils;
 import com.artillexstudios.axvaults.utils.ThreadUtils;
@@ -42,7 +43,7 @@ public class Vault implements InventoryHolder {
         if (contents != null) setContents(contents);
         vaultPlayer.getVaultMap().put(id, this);
 
-        this.icon = icon;
+        this.icon = isValidIcon(icon) ? icon : null;
     }
 
     @ApiStatus.Internal
@@ -85,19 +86,26 @@ public class Vault implements InventoryHolder {
         return changed;
     }
 
-    public void setIcon(Material icon) {
+    public void setIcon(@Nullable Material icon) {
         changed.set(true);
-        this.icon = icon;
+        this.icon = isValidIcon(icon) ? icon : null;
     }
 
     public Material getIcon() {
-        if (icon == null) return Material.valueOf(MESSAGES.getString("guis.selector.item-owned.material", "BARREL"));
-        return icon;
+        if (isValidIcon(icon)) return icon;
+
+        final Material fallback = Material.matchMaterial(MenuManager.getMain().getString("item-owned.material", "BARREL"));
+        return isValidIcon(fallback) ? fallback : Material.BARREL;
     }
 
     @Nullable
     public Material getRealIcon() {
-        return icon;
+        return isValidIcon(icon) ? icon : null;
+    }
+
+    public static boolean isValidIcon(@Nullable Material material) {
+        // air, legacy and non-item materials have no visible item icon
+        return material != null && !material.isAir() && !material.isLegacy() && material.isItem() && material != Material.LIGHT;
     }
 
     public int getSlotsFilled() {
@@ -165,7 +173,7 @@ public class Vault implements InventoryHolder {
     }
 
     private String getTitle() {
-        String title = MESSAGES.getString("guis.vault.title").replace("%num%", "" + id);
+        String title = MenuManager.getVault().getString("title", "&0Vault #%num%").replace("%num%", "" + id);
         title = HookManager.getPlaceholderParser().setPlaceholders(Bukkit.getOfflinePlayer(vaultPlayer.getUUID()), title);
         return StringUtils.formatToString(title);
     }
