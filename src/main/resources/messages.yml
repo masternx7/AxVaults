@@ -8,6 +8,7 @@ help:
   - " <#88FF88>➤ <white>/axvaults <#DDDDDD>| <#AAFFAA>Open vault selector"
   - " <#88FF88>➤ <white>/axvaults <number> <#DDDDDD>| <#AAFFAA>Open vault"
   - " <#88FF88>➤ <white>/axvaultsadmin view <player> <vault> <#DDDDDD>| <#AAFFAA>Open another player's vault"
+  - " <#88FF88>➤ <white>/axvaultsadmin upgrade <player> [amount] <#DDDDDD>| <#AAFFAA>Upgrade another player's vault permissions"
   - " <#88FF88>➤ <white>/axvaultsadmin forceopen <player> <#DDDDDD>| <#AAFFAA>Open vault selector to player"
   - " <#88FF88>➤ <white>/axvaultsadmin set [number] <#DDDDDD>| <#AAFFAA>Add vault to block"
   - " <#88FF88>➤ <white>/axvaultsadmin reload <#DDDDDD>| <#AAFFAA>Reload configuration"
@@ -36,6 +37,14 @@ set:
 
 save:
   manual: "&#00FF00Saved vaults manually in &f%time%ms&#00FF00! &#DDDDDD(this command is meant for testing and may cause unnecessary lag)"
+
+upgrade:
+  success: "&#00FF00Upgraded &f%player%&#00FF00's vault permission from &f#%old% &#00FF00to &f#%new%&#00FF00!"
+  success-self: "&#00FF00Your vault permission was upgraded from &f#%old% &#00FF00to &f#%new%&#00FF00!"
+  permission-mode: "&#FF0000The vault upgrade command only works with permission-mode: 1!"
+  already-max: "&#FF0000This player already has access to all vaults!"
+  not-configured: "&#FF0000The vault upgrade command is not configured in config.yml!"
+  failed: "&#FF0000Failed to upgrade the vault permission! Check the vault-upgrade commands in config.yml."
 
 no-permission: "&#FF0000You don't have permission to use this!"
 force-open: "&#00FF00Opened vault selector for &f%player%&#55FF00!"
@@ -82,4 +91,4 @@ commands:
 update-notifier: "&#BBFF88There is a new version of AxVaults available! &#DDDDDD(&#FFFFFFcurrent: &#FF0000%current% &#DDDDDD| &#FFFFFFlatest: &#00FF00%latest%&#DDDDDD)"
 
 # do not change this
-version: 11
+version: 12

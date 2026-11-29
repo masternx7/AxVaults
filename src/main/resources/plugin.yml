@@ -26,6 +26,8 @@ permissions:
     default: op
   axvaults.admin.delete:
     default: op
+  axvaults.admin.upgrade:
+    default: op
   axvaults.admin.set:
     default: op
   axvaults.admin.converter:

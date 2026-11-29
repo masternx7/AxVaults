@@ -9,6 +9,7 @@ import com.artillexstudios.axvaults.commands.subcommands.Reload;
 import com.artillexstudios.axvaults.commands.subcommands.Save;
 import com.artillexstudios.axvaults.commands.subcommands.Set;
 import com.artillexstudios.axvaults.commands.subcommands.Stats;
+import com.artillexstudios.axvaults.commands.subcommands.Upgrade;
 import com.artillexstudios.axvaults.commands.subcommands.View;
 import org.bukkit.OfflinePlayer;
 import org.bukkit.command.CommandSender;
@@ -51,6 +52,12 @@ public class AdminCommand implements OrphanCommand {
     @Subcommand("delete")
     public void delete(CommandSender sender, OfflinePlayer player, int number) {
         Delete.INSTANCE.execute(sender, player, number);
+    }
+
+    @CommandPermission("axvaults.admin.upgrade")
+    @Subcommand("upgrade")
+    public void upgrade(CommandSender sender, Player player, @Optional @Range(min = 1, max = 10000) Integer amount) {
+        Upgrade.INSTANCE.execute(sender, player, amount == null ? 1 : amount);
     }
 
     @CommandPermission("axvaults.admin.set")

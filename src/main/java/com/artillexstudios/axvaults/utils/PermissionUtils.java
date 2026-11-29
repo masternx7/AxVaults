@@ -19,11 +19,32 @@ public class PermissionUtils {
 
             if (!effectivePermission.getPermission().startsWith("axvaults.vault.")) continue;
 
-            int value = Integer.parseInt(effectivePermission.getPermission().substring(effectivePermission.getPermission().lastIndexOf('.') + 1));
-
-            if (value > max) max = value;
+            try {
+                int value = Integer.parseInt(effectivePermission.getPermission().substring(effectivePermission.getPermission().lastIndexOf('.') + 1));
+                if (value > max) max = value;
+            } catch (NumberFormatException ignored) {}
         }
 
         return vault <= max;
+    }
+
+    public static int getHighestVault(@NotNull Player player) {
+        if (player.isOp()) return -1;
+
+        int max = player.hasPermission("axvaults.vault.1") ? 1 : 0;
+        for (PermissionAttachmentInfo effectivePermission : player.getEffectivePermissions()) {
+            if (!effectivePermission.getValue()) continue;
+
+            final String permission = effectivePermission.getPermission();
+            if (permission.equals("*") || permission.equals("axvaults.vault.*")) return -1;
+            if (!permission.startsWith("axvaults.vault.")) continue;
+
+            try {
+                int value = Integer.parseInt(permission.substring(permission.lastIndexOf('.') + 1));
+                if (value > max) max = value;
+            } catch (NumberFormatException ignored) {}
+        }
+
+        return max;
     }
 }
